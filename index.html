@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tyas Aditya Mahesa — The Ghostwriter profesional. Punya cerita luar biasa tapi bingung cara menulisnya? Saya bantu wujudkan bukumu.">
+    <meta property="og:title" content="Tyas Aditya Mahesa — The Ghostwriter">
+    <meta property="og:description" content="Jasa ghostwriting profesional. Ide ceritamu, tulisan saya, bukumu.">
+    <title>Tyas Aditya Mahesa — The Ghostwriter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Additional styles */
+        .hero-logo {
+            width: 180px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease forwards;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .hero-tagline {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--text-dark);
+            color: white;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background: #333;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 16px 40px;
+            border: 2px solid var(--text-dark);
+            color: var(--text-dark);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: var(--text-dark);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* About section override */
+        .about-section {
+            padding: var(--section-padding);
+            background: var(--bg-alt);
+        }
+
+        .about-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image-wrap {
+            position: relative;
+            padding: 20px 20px 20px 0;
+        }
+
+        .about-image-wrap img {
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: 20px 20px 0 var(--primary);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 10px;
+            left: -10px;
+            background: var(--text-dark);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+        }
+
+        .about-badge span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--primary);
+        }
+
+        .about-badge p {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            line-height: 1.8;
+        }
+
+        .about-text em {
+            color: var(--text-dark);
+            font-style: normal;
+            font-weight: 600;
+            background: var(--primary);
+            padding: 0 4px;
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-info a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-info a:hover {
+            color: var(--text-dark);
+        }
+
+        .contact-info i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        /* How It Works */
+        .how-section {
+            padding: var(--section-padding);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0;
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: var(--primary);
+            z-index: 0;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(249, 217, 73, 0.4);
+        }
+
+        .step h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Testimonial */
+        .testimonial-section {
+            padding: var(--section-padding);
+            background: var(--bg-alt);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.07);
+        }
+
+        .stars {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 0.97rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+
+        .testimonial-card .client-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .testimonial-card .client-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* FAQ */
+        .faq-section {
+            padding: var(--section-padding);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-list {
+            margin-top: 50px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 25px 0;
+        }
+
+        .faq-question {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            color: var(--text-muted);
+        }
+
+        .faq-question .icon {
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-question .icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-top: 15px;
+        }
+
+        .faq-answer p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 0.97rem;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            color: var(--text-muted);
+            letter-spacing: 3px;
+        }
+
+        /* Portfolio section */
+        .portfolio-section {
+            padding: var(--section-padding);
+        }
+
+        /* Services section width fix */
+        .services {
+            padding: var(--section-padding);
+        }
+
+        /* Footer social */
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--text-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive fixes */
+        @media (max-width: 768px) {
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .steps::before {
+                display: none;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-image-wrap {
+                padding: 0 0 20px 0;
+            }
+
+            .about-badge {
+                left: 10px;
+            }
+
+            .how-section {
+                padding: var(--section-padding);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="logo">TAM</div>
+        <ul class="nav-links" role="navigation">
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#how">Cara Kerja</a></li>
+            <li><a href="#services">Layanan</a></li>
+            <li><a href="#testimonials">Testimoni</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <img src="tyas aditya mahesa.jpeg" alt="Tyas Aditya Mahesa - The Ghostwriter Logo" class="hero-logo">
+            <p class="hero-subtitle">Ide ceritamu, tulisan saya, <em style="background:var(--primary); font-style:italic; padding: 0 6px;">bukumu.</em></p>
+            <p class="hero-tagline">Jasa Ghostwriting Profesional</p>
+            <div class="hero-cta">
+                <a href="https://wa.me/6285122020076?text=Halo%20Aditya%2C%20saya%20tertarik%20dengan%20jasa%20ghostwriting%20kamu" id="cta-hero-wa" class="btn-primary" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> &nbsp;Konsultasi Gratis
+                </a>
+                <a href="#how" id="cta-hero-learn" class="btn-outline">Pelajari Prosesnya</a>
+            </div>
+        </div>
+        <span class="scroll-indicator">Scroll ↓</span>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-inner">
+            <div class="about-image-wrap" data-reveal>
+                <img src="WhatsApp Image 2026-03-31 at 23.46.20.jpeg" alt="Tyas Aditya Mahesa - Ghostwriter">
+                <div class="about-badge">
+                    <span>5+</span>
+                    <p>Tahun Pengalaman Menulis</p>
+                </div>
+            </div>
+            <div class="about-text" data-reveal>
+                <h2>Halo, saya <span style="font-style:italic;">Aditya</span> —<br>The Ghostwriter.</h2>
+                <p>
+                    Punya <em>cerita luar biasa</em> atau pengalaman hidup yang ingin dibukukan, tapi bingung cara merangkai katanya? ✍️
+                </p>
+                <p>
+                    Saya membuka jasa <em>Ghostwriter</em>. Singkatnya, Anda yang punya ide dan cerita, saya yang tuliskan naskahnya sampai jadi buku. <strong>Anda tetap jadi penulis utamanya</strong> — saya hanya membantu di balik layar agar alurnya lebih enak dibaca dan profesional.
+                </p>
+                <p>
+                    Kalau ada rencana bikin buku tahun ini tapi masih mentok di draf, <em>japri saya ya</em> — kita eksekusi bareng-bareng!
+                </p>
+                <div class="contact-info">
+                    <a href="tel:+6285122020076" id="about-phone">
+                        <i class="fas fa-phone"></i> 085122020076
+                    </a>
+                    <a href="mailto:adityasmahesa@gmail.com" id="about-email">
+                        <i class="fas fa-envelope"></i> adityasmahesa@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how">
+        <div class="how-section">
+            <h2 class="section-title" data-reveal><span>Cara Kerja</span></h2>
+            <div class="steps">
+                <div class="step" data-reveal>
+                    <div class="step-number">1</div>
+                    <h3>Konsultasi</h3>
+                    <p>Ceritakan ide dan visi bukumu. Gratis, tanpa komitmen.</p>
+                </div>
+                <div class="step" data-reveal>
+                    <div class="step-number">2</div>
+                    <h3>Kesepakatan</h3>
+                    <p>Kita tentukan lingkup, tenggat waktu, dan harga yang sesuai.</p>
+                </div>
+                <div class="step" data-reveal>
+                    <div class="step-number">3</div>
+                    <h3>Penulisan</h3>
+                    <p>Saya mulai menulis. Ada update berkala agar kita sejalur.</p>
+                </div>
+                <div class="step" data-reveal>
+                    <div class="step-number">4</div>
+                    <h3>Revisi</h3>
+                    <p>Kamu beri masukan, saya poles hingga sempurna.</p>
+                </div>
+                <div class="step" data-reveal>
+                    <div class="step-number">5</div>
+                    <h3>Selesai! 🎉</h3>
+                    <p>Naskah final siap diterbitkan — atas namamu sepenuhnya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title" data-reveal><span>Layanan</span></h2>
+        <div class="services-grid">
+            <div class="service-item" data-reveal>
+                <div class="service-icon">✍️</div>
+                <h3>Ghostwriting Buku</h3>
+                <p style="color: rgba(255,255,255,0.6); line-height: 1.8; margin-top: 12px;">
+                    Penulisan naskah buku dari awal berdasarkan cerita, pengalaman, atau ide yang kamu miliki. Semua hak cipta sepenuhnya milikmu.
+                </p>
+            </div>
+            <div class="service-item" data-reveal>
+                <div class="service-icon">📝</div>
+                <h3>Editing & Revisi Naskah</h3>
+                <p style="color: rgba(255,255,255,0.6); line-height: 1.8; margin-top: 12px;">
+                    Sudah punya draf tapi perlu dipoles? Saya bantu perbaiki alur, gaya bahasa, dan keterbacaan naskahmu agar lebih profesional.
+                </p>
+            </div>
+            <div class="service-item" data-reveal>
+                <div class="service-icon">💡</div>
+                <h3>Konsultasi Naskah</h3>
+                <p style="color: rgba(255,255,255,0.6); line-height: 1.8; margin-top: 12px;">
+                    Bingung mulai dari mana? Konsultasikan ideamu dan dapatkan panduan arah cerita, struktur bab, dan strategi penulisan.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonial-section" id="testimonials">
+        <h2 class="section-title" data-reveal><span>Kata Mereka</span></h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card" data-reveal>
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                    "Aditya benar-benar menangkap suara dan cerita saya. Hasilnya jauh melampaui ekspektasi saya. Prosesnya juga nyaman dan transparan."
+                </blockquote>
+                <p class="client-name">Rina S.</p>
+                <p class="client-title">Penulis Buku Memoir</p>
+            </div>
+            <div class="testimonial-card" data-reveal>
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                    "Dari cerita yang berserakan di kepala saya, Aditya bisa merangkainya jadi naskah yang mengalir indah. Sangat profesional!"
+                </blockquote>
+                <p class="client-name">Budi H.</p>
+                <p class="client-title">Pengusaha, Buku Biografi Usaha</p>
+            </div>
+            <div class="testimonial-card" data-reveal>
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                    "Naskah saya yang sudah mandeg setahun, diselesaikan dalam 2 bulan. Revisinya juga cepat dan responsif. Sangat direkomendasikan!"
+                </blockquote>
+                <p class="client-name">Dewi P.</p>
+                <p class="client-title">Penulis Novel Fiksi</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="faq-section">
+            <h2 class="section-title" data-reveal><span>Pertanyaan Umum</span></h2>
+            <div class="faq-list">
+                <div class="faq-item" data-reveal>
+                    <div class="faq-question" id="faq-1" role="button" tabindex="0">
+                        <span>Apakah nama saya yang akan tercantum sebagai penulis?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, sepenuhnya! Itulah esensi dari ghostwriting. Nama Anda yang akan tercantum sebagai penulis, dan hak cipta sepenuhnya milik Anda. Saya bekerja sepenuhnya di balik layar.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-reveal>
+                    <div class="faq-question" id="faq-2" role="button" tabindex="0">
+                        <span>Berapa lama proses penulisan satu buku?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Tergantung panjang dan kompleksitas naskah. Rata-rata 1–4 bulan untuk naskah buku standar (50.000–80.000 kata). Ini termasuk proses diskusi, penulisan, dan revisi.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-reveal>
+                    <div class="faq-question" id="faq-3" role="button" tabindex="0">
+                        <span>Bagaimana cara memulai proyek bersama Aditya?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Mudah! Cukup hubungi saya via WhatsApp atau email. Kita mulai dengan sesi konsultasi gratis untuk memahami ide dan kebutuhan kamu. Setelah itu kita bahas detail dan harga.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-reveal>
+                    <div class="faq-question" id="faq-4" role="button" tabindex="0">
+                        <span>Apakah ada jaminan kerahasiaan?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Tentu. Semua cerita dan informasi yang kamu bagikan bersifat rahasia dan tidak akan dibagikan ke pihak mana pun. Kesepakatan kerahasiaan (NDA) dapat dibuat jika diperlukan.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-reveal>
+                    <div class="faq-question" id="faq-5" role="button" tabindex="0">
+                        <span>Genre atau jenis buku apa yang bisa ditulis?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Saya berpengalaman menulis berbagai genre: memoir, biografi, novel fiksi, buku self-help, buku bisnis, hingga buku motivasi. Konsultasikan dulu ide kamu!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div data-reveal>
+            <h2>Siap wujudkan bukumu? 📖</h2>
+            <p style="font-size: 1.15rem; color: rgba(0,0,0,0.65); max-width: 500px; margin: 0 auto; line-height: 1.8;">
+                Jangan biarkan ceritamu hanya ada di kepala. Mari kita tuliskan bersama-sama.
+            </p>
+            <a href="https://wa.me/6285122020076?text=Halo%20Aditya%2C%20saya%20mau%20konsultasi%20tentang%20jasa%20ghostwriting%20kamu"
+               id="cta-bottom-wa"
+               class="whatsapp-btn"
+               target="_blank"
+               rel="noopener">
+                <i class="fab fa-whatsapp"></i> &nbsp;Chat via WhatsApp
+            </a>
+            <p style="margin-top: 20px; font-size: 0.85rem; color: rgba(0,0,0,0.5); letter-spacing: 1px;">
+                atau email ke <a href="mailto:adityasmahesa@gmail.com" style="font-weight:600; text-decoration: underline;">adityasmahesa@gmail.com</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-info">
+            <span>Tyas Aditya Mahesa</span>
+            <span>·</span>
+            <span>The Ghostwriter</span>
+            <span>·</span>
+            <span>Indonesia</span>
+        </div>
+        <div class="footer-social">
+            <a href="https://wa.me/6285122020076" id="footer-wa" target="_blank" rel="noopener" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="mailto:adityasmahesa@gmail.com" id="footer-email" title="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+        <p style="margin-top: 20px; color: var(--text-muted); font-size: 0.8rem;">
+            © 2026 Tyas Aditya Mahesa. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal on scroll
+        const revealElements = document.querySelectorAll('[data-reveal]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('revealed');
+                    }, i * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // FAQ accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                // Close all
+                faqItems.forEach(i => i.classList.remove('active'));
+                // Open clicked if not was active
+                if (!isActive) item.classList.add('active');
+            });
+            question.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') question.click();
+            });
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
